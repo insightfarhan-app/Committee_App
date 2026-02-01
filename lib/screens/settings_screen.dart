@@ -117,7 +117,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     style: GoogleFonts.inter(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -125,7 +125,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     subtitle,
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colors.grey[500],
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -146,19 +146,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(
           'app_settings'.tr,
-          style: const TextStyle(
-            color: Colors.black87,
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurface,
             fontWeight: FontWeight.bold,
           ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black87),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -178,9 +176,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.grey[200]!),
+                border: Border.all(color: Theme.of(context).dividerColor),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.03),
@@ -229,9 +227,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.grey[200]!),
+                border: Border.all(color: Theme.of(context).dividerColor),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.03),
@@ -266,7 +264,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           style: GoogleFonts.inter(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -276,7 +274,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                               : 'Not available on this device',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.grey[500],
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -284,40 +283,39 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   Switch(
                     value: _biometricEnabled,
-                    onChanged:
-                        _biometricAvailable
-                            ? (value) async {
-                              if (value) {
-                                final success =
-                                    await BiometricService.authenticate(
-                                      reason:
-                                          'Confirm $_biometricType to enable lock',
-                                    );
-                                if (!success) {
-                                  if (mounted) {
-                                    ToastService.warning(
-                                      context,
-                                      'Authentication failed',
-                                    );
-                                  }
-                                  return;
-                                }
-                              }
-                              await BiometricService.setBiometricLockEnabled(
-                                value,
+                    onChanged: _biometricAvailable
+                        ? (value) async {
+                            if (value) {
+                              final success =
+                                  await BiometricService.authenticate(
+                                reason:
+                                    'Confirm $_biometricType to enable lock',
                               );
-                              setState(() => _biometricEnabled = value);
-                              if (mounted) {
-                                ToastService.success(
-                                  context,
-                                  value
-                                      ? '$_biometricType lock enabled'
-                                      : '$_biometricType lock disabled',
-                                );
+                              if (!success) {
+                                if (mounted) {
+                                  ToastService.warning(
+                                    context,
+                                    'Authentication failed',
+                                  );
+                                }
+                                return;
                               }
                             }
-                            : null,
-                    activeColor: AppTheme.primaryColor,
+                            await BiometricService.setBiometricLockEnabled(
+                              value,
+                            );
+                            setState(() => _biometricEnabled = value);
+                            if (mounted) {
+                              ToastService.success(
+                                context,
+                                value
+                                    ? '$_biometricType lock enabled'
+                                    : '$_biometricType lock disabled',
+                              );
+                            }
+                          }
+                        : null,
+                    activeThumbColor: AppTheme.primaryColor,
                   ),
                 ],
               ),
@@ -337,9 +335,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.grey[200]!),
+                border: Border.all(color: Theme.of(context).dividerColor),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.03),
@@ -372,7 +370,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           style: GoogleFonts.inter(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -380,7 +378,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           'Check for latest updates',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.grey[500],
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -388,38 +387,38 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   _isCheckingUpdate
                       ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            AppTheme.primaryColor,
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              AppTheme.primaryColor,
+                            ),
                           ),
-                        ),
-                      )
+                        )
                       : TextButton(
-                        onPressed: _checkForUpdate,
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
+                          onPressed: _checkForUpdate,
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            backgroundColor: AppTheme.primaryColor.withOpacity(
+                              0.1,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
-                          backgroundColor: AppTheme.primaryColor.withOpacity(
-                            0.1,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                          child: Text(
+                            'Check',
+                            style: GoogleFonts.inter(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppTheme.primaryColor,
+                            ),
                           ),
                         ),
-                        child: Text(
-                          'Check',
-                          style: GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: AppTheme.primaryColor,
-                          ),
-                        ),
-                      ),
                 ],
               ),
             ),

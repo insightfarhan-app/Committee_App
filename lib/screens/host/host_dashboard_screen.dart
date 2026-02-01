@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:committee_app/core/models/committee.dart';
 import 'package:committee_app/core/providers/service_providers.dart';
 import 'package:committee_app/core/theme/app_theme.dart';
+import 'package:committee_app/l10n/app_localizations.dart';
 import 'package:committee_app/screens/home_screen.dart';
 import 'package:committee_app/screens/host/about_screen.dart';
 import 'package:committee_app/screens/host/committee_detail_screen.dart';
@@ -16,7 +17,6 @@ import 'package:committee_app/screens/viewer/join_committee_screen.dart';
 import 'package:committee_app/services/realtime_sync_service.dart';
 import 'package:committee_app/services/toast_service.dart';
 import 'package:flutter/material.dart';
-import 'package:committee_app/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -172,7 +172,7 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
   void _showArchivedSheet() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).bottomSheetTheme.backgroundColor,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -191,7 +191,7 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
                   style: GoogleFonts.inter(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ],
@@ -203,7 +203,8 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
                 child: Center(
                   child: Text(
                     AppLocalizations.of(context)!.noArchivedKametis,
-                    style: TextStyle(color: Colors.grey[500]),
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                 ),
               )
@@ -214,19 +215,24 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
                       leading: Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: Colors.grey[100],
+                          color: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest,
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: Icon(Icons.group, color: Colors.grey[600]),
+                        child: Icon(Icons.group,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                       title: Text(
                         committee.name,
-                        style: const TextStyle(color: Colors.black87),
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface),
                       ),
                       subtitle: Text(
                         'Archived on ${committee.archivedAt != null ? "${committee.archivedAt!.day}/${committee.archivedAt!.month}/${committee.archivedAt!.year}" : "Unknown"}',
                         style: TextStyle(
-                          color: Colors.grey[500],
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           fontSize: 12,
                         ),
                       ),
@@ -266,7 +272,7 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).dialogBackgroundColor,
         title: Text(AppLocalizations.of(context)!.archiveKametiTitle),
         content: Text(
           AppLocalizations.of(context)!.archiveKametiContent(committee.name),
@@ -314,7 +320,7 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).dialogBackgroundColor,
         title: Text(AppLocalizations.of(context)!.deleteKametiTitle),
         content: Text(
           AppLocalizations.of(context)!.deleteKametiContent(committee.name),
@@ -357,20 +363,21 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: Colors.grey[50],
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           title: Text(AppLocalizations.of(context)!.myKametis),
           automaticallyImplyLeading: false,
-          backgroundColor: Colors.white,
+          backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
           elevation: 0,
           titleTextStyle: GoogleFonts.inter(
-            color: Colors.black87,
+            color: Theme.of(context).colorScheme.onSurface,
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
           leading: Builder(
             builder: (context) => IconButton(
-              icon: const Icon(Icons.menu, color: Colors.black87),
+              icon: Icon(Icons.menu,
+                  color: Theme.of(context).colorScheme.onSurface),
               tooltip: 'Menu',
               onPressed: () => Scaffold.of(context).openDrawer(),
             ),
@@ -417,7 +424,9 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
                             Text(
                               AppLocalizations.of(context)!.checkInbox,
                               style: TextStyle(
-                                color: Colors.grey[600],
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
                                 fontSize: 12,
                               ),
                             ),
@@ -503,9 +512,10 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
                     child: Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: Colors.grey[200]!),
+                        border:
+                            Border.all(color: Theme.of(context).dividerColor),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(0.05),
@@ -537,7 +547,9 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
                                   AppLocalizations.of(context)!.joinedAKameti,
                                   style: GoogleFonts.inter(
                                     fontSize: 14,
-                                    color: Colors.grey[600],
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
                                   ),
                                 ),
                                 const SizedBox(height: 2),
@@ -547,7 +559,8 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
                                   style: GoogleFonts.inter(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.black87,
+                                    color:
+                                        Theme.of(context).colorScheme.onSurface,
                                   ),
                                 ),
                               ],
@@ -576,7 +589,7 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black87,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                     if (_archivedCommittees.isNotEmpty)
@@ -586,7 +599,8 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
                         label: Text(
                             '${AppLocalizations.of(context)!.archivedSection} (${_archivedCommittees.length})'),
                         style: TextButton.styleFrom(
-                          foregroundColor: Colors.grey[600],
+                          foregroundColor:
+                              Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       ),
                   ],
@@ -634,7 +648,7 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
     final email = user?.email ?? 'Anonymous User';
 
     return Drawer(
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).drawerTheme.backgroundColor,
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
@@ -650,19 +664,26 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withAlpha(51),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.person,
-                    color: Colors.white,
-                    size: 32,
-                  ),
-                ),
+                user?.photoURL != null && user!.photoURL!.isNotEmpty
+                    ? CircleAvatar(
+                        radius: 30,
+                        backgroundImage: NetworkImage(user.photoURL!),
+                        backgroundColor: Colors.white.withAlpha(51),
+                        onBackgroundImageError: (_, __) {},
+                      )
+                    : Container(
+                        width: 60,
+                        height: 60,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withAlpha(51),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.person,
+                          color: Colors.white,
+                          size: 32,
+                        ),
+                      ),
                 const SizedBox(height: 12),
                 Text(
                   displayName,
@@ -680,10 +701,11 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
             ),
           ),
           ListTile(
-            leading: Icon(Icons.person_outline, color: Colors.grey[700]),
+            leading: Icon(Icons.person_outline,
+                color: Theme.of(context).colorScheme.onSurface),
             title: Text(
               AppLocalizations.of(context)!.profile,
-              style: const TextStyle(color: Colors.black87),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             ),
             onTap: () {
               Navigator.pop(context);
@@ -693,12 +715,13 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
               );
             },
           ),
-          const Divider(color: Colors.black12),
+          const Divider(),
           ListTile(
-            leading: Icon(Icons.info_outline, color: Colors.grey[700]),
+            leading: Icon(Icons.info_outline,
+                color: Theme.of(context).colorScheme.onSurface),
             title: Text(
               AppLocalizations.of(context)!.about,
-              style: const TextStyle(color: Colors.black87),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             ),
             onTap: () {
               Navigator.pop(context);
@@ -709,10 +732,11 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
             },
           ),
           ListTile(
-            leading: Icon(Icons.settings_outlined, color: Colors.grey[700]),
+            leading: Icon(Icons.settings_outlined,
+                color: Theme.of(context).colorScheme.onSurface),
             title: Text(
               AppLocalizations.of(context)!.settings,
-              style: const TextStyle(color: Colors.black87),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             ),
             onTap: () {
               Navigator.pop(context);
@@ -723,10 +747,11 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
             },
           ),
           ListTile(
-            leading: Icon(Icons.article_outlined, color: Colors.grey[700]),
+            leading: Icon(Icons.article_outlined,
+                color: Theme.of(context).colorScheme.onSurface),
             title: Text(
               AppLocalizations.of(context)!.termsConditions,
-              style: const TextStyle(color: Colors.black87),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             ),
             onTap: () {
               Navigator.pop(context);
@@ -737,10 +762,11 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
             },
           ),
           ListTile(
-            leading: Icon(Icons.privacy_tip_outlined, color: Colors.grey[700]),
+            leading: Icon(Icons.privacy_tip_outlined,
+                color: Theme.of(context).colorScheme.onSurface),
             title: Text(
               AppLocalizations.of(context)!.privacyPolicy,
-              style: const TextStyle(color: Colors.black87),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             ),
             onTap: () {
               Navigator.pop(context);
@@ -753,10 +779,11 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
             },
           ),
           ListTile(
-            leading: Icon(Icons.mail_outline, color: Colors.grey[700]),
+            leading: Icon(Icons.mail_outline,
+                color: Theme.of(context).colorScheme.onSurface),
             title: Text(
               AppLocalizations.of(context)!.contactUs,
-              style: const TextStyle(color: Colors.black87),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             ),
             onTap: () {
               Navigator.pop(context);
@@ -766,7 +793,7 @@ class _HostDashboardScreenState extends ConsumerState<HostDashboardScreen>
               );
             },
           ),
-          const Divider(color: Colors.black12),
+          const Divider(),
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.redAccent),
             title: Text(

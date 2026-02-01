@@ -1,11 +1,11 @@
 import 'package:committee_app/core/providers/service_providers.dart';
 import 'package:committee_app/core/providers/theme_provider.dart';
 import 'package:committee_app/core/theme/app_theme.dart';
+import 'package:committee_app/l10n/app_localizations.dart';
 import 'package:committee_app/screens/lock_screen.dart';
 import 'package:committee_app/screens/splash_screen.dart';
 import 'package:committee_app/services/biometric_service.dart';
 import 'package:flutter/material.dart';
-import 'package:committee_app/l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

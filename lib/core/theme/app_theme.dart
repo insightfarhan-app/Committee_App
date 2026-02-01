@@ -83,10 +83,15 @@ class AppTheme {
         secondary: AppColors.secondary,
         surface: AppColors.darkSurface,
         error: AppColors.error,
+        onSurface: Colors.white, // Light text on dark surface
+        onSurfaceVariant: Colors.white70, // Secondary light text
+        onPrimary: Colors.white,
       ),
-      textTheme: GoogleFonts.interTextTheme(ThemeData.light().textTheme).apply(
-        bodyColor: AppColors.textDark, // Black text for input fields
-        displayColor: AppColors.textDark,
+      cardColor: AppColors.darkCard,
+      dialogBackgroundColor: AppColors.darkCard,
+      textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme).apply(
+        bodyColor: Colors.white, // White text for dark mode
+        displayColor: Colors.white,
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.darkSurface,
@@ -95,9 +100,15 @@ class AppTheme {
         titleTextStyle: GoogleFonts.inter(
           fontSize: 18,
           fontWeight: FontWeight.w600,
-          color: AppColors.textDark,
+          color: Colors.white, // White text for appbar
         ),
-        iconTheme: const IconThemeData(color: AppColors.textDark),
+        iconTheme: const IconThemeData(color: Colors.white),
+      ),
+      drawerTheme: const DrawerThemeData(
+        backgroundColor: AppColors.darkSurface,
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.darkSurface,
       ),
       cardTheme: CardThemeData(
         color: AppColors.darkCard,
@@ -141,11 +152,11 @@ class AppTheme {
         fillColor: AppColors.darkCard,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppDecorations.radiusMd),
-          borderSide: BorderSide(color: Colors.grey[300]!),
+          borderSide: BorderSide(color: Colors.grey[700]!),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppDecorations.radiusMd),
-          borderSide: BorderSide(color: Colors.grey[300]!),
+          borderSide: BorderSide(color: Colors.grey[700]!),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppDecorations.radiusMd),
@@ -160,11 +171,11 @@ class AppTheme {
           vertical: 16,
         ),
         hintStyle: TextStyle(color: Colors.grey[500]),
-        labelStyle: const TextStyle(color: AppColors.textMedium),
+        labelStyle: const TextStyle(color: Colors.white70),
         floatingLabelStyle: const TextStyle(color: AppColors.primary),
-        iconColor: AppColors.textMedium, // Make icons visible
-        prefixIconColor: AppColors.textMedium, // Make prefix icons visible
-        suffixIconColor: AppColors.textMedium, // Make suffix icons visible
+        iconColor: Colors.white70,
+        prefixIconColor: Colors.white70,
+        suffixIconColor: Colors.white70,
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: AppColors.primary,

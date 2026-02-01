@@ -1,13 +1,10 @@
 import 'package:committee_app/core/models/committee.dart';
 import 'package:committee_app/core/models/member.dart';
+import 'package:committee_app/core/providers/service_providers.dart';
 import 'package:committee_app/core/theme/app_theme.dart';
 import 'package:committee_app/screens/host/member_management_screen.dart';
 import 'package:committee_app/screens/host/payment_sheet_screen.dart';
 import 'package:committee_app/screens/host/shuffle_members_screen.dart';
-import 'package:committee_app/services/auto_sync_service.dart';
-import 'package:committee_app/services/database_service.dart';
-import 'package:committee_app/services/sync_service.dart';
-import 'package:committee_app/core/providers/service_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -19,7 +16,8 @@ class CommitteeDetailScreen extends ConsumerStatefulWidget {
   const CommitteeDetailScreen({super.key, required this.committee});
 
   @override
-  ConsumerState<CommitteeDetailScreen> createState() => _CommitteeDetailScreenState();
+  ConsumerState<CommitteeDetailScreen> createState() =>
+      _CommitteeDetailScreenState();
 }
 
 class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
@@ -45,7 +43,8 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
   void _loadData() {
     if (!mounted) return;
     _loadMembers();
-    final updated = ref.read(databaseServiceProvider).getCommitteeById(_committee.id);
+    final updated =
+        ref.read(databaseServiceProvider).getCommitteeById(_committee.id);
     if (updated != null) {
       setState(() => _committee = updated);
     }
@@ -54,7 +53,9 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
   void _loadMembers() {
     if (!mounted) return;
     setState(() {
-      _members = ref.read(databaseServiceProvider).getMembersByCommittee(_committee.id);
+      _members = ref
+          .read(databaseServiceProvider)
+          .getMembersByCommittee(_committee.id);
     });
   }
 
@@ -68,7 +69,8 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
 
       _loadMembers();
 
-      final updatedCommittee = ref.read(databaseServiceProvider).getCommitteeById(_committee.id);
+      final updatedCommittee =
+          ref.read(databaseServiceProvider).getCommitteeById(_committee.id);
       if (updatedCommittee != null && mounted) {
         setState(() => _committee = updatedCommittee);
       }
@@ -82,8 +84,7 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
   }
 
   void _showShareOptions() {
-    final message =
-        '📋 *${_committee.name}*\n\n'
+    final message = '📋 *${_committee.name}*\n\n'
         '*Committee Code:* ${_committee.code}\n'
         '*Contribution:* Rs. ${_committee.contributionAmount.toInt()}\n'
         '*Duration:* ${_members.length} months\n\n'
@@ -100,7 +101,7 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).bottomSheetTheme.backgroundColor,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -171,7 +172,9 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
                     name: name,
                     contributionAmount: amount,
                   );
-                  await ref.read(autoSyncServiceProvider).saveCommittee(updated);
+                  await ref
+                      .read(autoSyncServiceProvider)
+                      .saveCommittee(updated);
                   setState(() {
                     _committee = updated;
                   });
@@ -200,55 +203,54 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
 
     showDialog(
       context: context,
-      builder:
-          (dialogContext) => AlertDialog(
-            backgroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-            title: const Text(
-              'Delete Committee?',
-              style: TextStyle(color: Colors.black87),
-            ),
-            content: Text(
-              'This will permanently delete "${_committee.name}" and all its members and payment records. This action cannot be undone.',
-              style: TextStyle(color: Colors.grey[600]),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialogContext),
-                child: const Text('Cancel'),
-              ),
-              ElevatedButton(
-                onPressed: () async {
-                  Navigator.pop(dialogContext);
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: Theme.of(context).dialogBackgroundColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        title: Text(
+          'Delete Committee?',
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+        ),
+        content: Text(
+          'This will permanently delete "${_committee.name}" and all its members and payment records. This action cannot be undone.',
+          style: TextStyle(color: Colors.grey[600]),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.pop(dialogContext);
 
-                  await ref.read(autoSyncServiceProvider).deleteCommittee(
+              await ref.read(autoSyncServiceProvider).deleteCommittee(
                     _committee.id,
                     _committee.hostId,
                   );
 
-                  scaffoldMessenger.showSnackBar(
-                    SnackBar(
-                      content: const Text('Kameti deleted'),
-                      backgroundColor: AppTheme.secondaryColor,
-                      behavior: SnackBarBehavior.floating,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                  );
-
-                  navigator.pop();
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.errorColor,
-                  foregroundColor: Colors.white,
+              scaffoldMessenger.showSnackBar(
+                SnackBar(
+                  content: const Text('Kameti deleted'),
+                  backgroundColor: AppTheme.secondaryColor,
+                  behavior: SnackBarBehavior.floating,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
-                child: const Text('Delete'),
-              ),
-            ],
+              );
+
+              navigator.pop();
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.errorColor,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Delete'),
           ),
+        ],
+      ),
     );
   }
 
@@ -257,14 +259,14 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
     final paidMembers = _members.where((m) => m.hasReceivedPayout).length;
     final totalAmount = _committee.contributionAmount * _members.length;
 
-    final payments = ref.read(databaseServiceProvider).getPaymentsByCommittee(_committee.id);
+    final payments =
+        ref.read(databaseServiceProvider).getPaymentsByCommittee(_committee.id);
     final paidPayments = payments.where((p) => p.isPaid).length;
     final totalCollected = paidPayments * _committee.contributionAmount;
 
-    final collectionInterval =
-        _committee.frequency == 'daily'
-            ? 1
-            : _committee.frequency == 'weekly'
+    final collectionInterval = _committee.frequency == 'daily'
+        ? 1
+        : _committee.frequency == 'weekly'
             ? 7
             : 30;
     final collectionsPerPayout =
@@ -298,18 +300,11 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
     }
 
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text(_committee.name),
-        backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.black87),
-        titleTextStyle: GoogleFonts.inter(
-          color: Colors.black87,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.share_rounded),
@@ -318,7 +313,7 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
           ),
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
-            color: Colors.white,
+            color: Theme.of(context).cardColor,
             onSelected: (value) {
               if (value == 'edit') {
                 _showEditDialog();
@@ -326,39 +321,38 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
                 _showDeleteConfirmation();
               }
             },
-            itemBuilder:
-                (context) => [
-                  const PopupMenuItem(
-                    value: 'edit',
-                    child: Row(
-                      children: [
-                        Icon(Icons.edit, size: 18),
-                        SizedBox(width: 8),
-                        Text(
-                          'Edit Committee',
-                          style: TextStyle(color: Colors.black87),
-                        ),
-                      ],
+            itemBuilder: (context) => [
+              const PopupMenuItem(
+                value: 'edit',
+                child: Row(
+                  children: [
+                    Icon(Icons.edit, size: 18),
+                    SizedBox(width: 8),
+                    Text(
+                      'Edit Committee',
+                      style: TextStyle(color: Colors.black87),
                     ),
-                  ),
-                  const PopupMenuItem(
-                    value: 'delete',
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.delete,
-                          size: 18,
-                          color: AppTheme.errorColor,
-                        ),
-                        SizedBox(width: 8),
-                        Text(
-                          'Delete Committee',
-                          style: TextStyle(color: AppTheme.errorColor),
-                        ),
-                      ],
+                  ],
+                ),
+              ),
+              const PopupMenuItem(
+                value: 'delete',
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.delete,
+                      size: 18,
+                      color: AppTheme.errorColor,
                     ),
-                  ),
-                ],
+                    SizedBox(width: 8),
+                    Text(
+                      'Delete Committee',
+                      style: TextStyle(color: AppTheme.errorColor),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -476,7 +470,6 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
                 ),
               ),
               const SizedBox(height: 24),
-
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -525,7 +518,6 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
                 ),
               ),
               const SizedBox(height: 24),
-
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -661,7 +653,6 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
                 ),
               ),
               const SizedBox(height: 24),
-
               _buildActionCard(
                 icon: Icons.people_rounded,
                 title: 'Manage Members',
@@ -671,16 +662,14 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
                   await Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder:
-                          (context) =>
-                              MemberManagementScreen(committee: _committee),
+                      builder: (context) =>
+                          MemberManagementScreen(committee: _committee),
                     ),
                   );
                   _loadMembers();
                 },
               ),
               const SizedBox(height: 12),
-
               _buildActionCard(
                 icon: Icons.grid_on_rounded,
                 title: 'Payment Sheet',
@@ -690,15 +679,13 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder:
-                          (context) =>
-                              PaymentSheetScreen(committee: _committee),
+                      builder: (context) =>
+                          PaymentSheetScreen(committee: _committee),
                     ),
                   );
                 },
               ),
               const SizedBox(height: 12),
-
               _buildActionCard(
                 icon: Icons.shuffle_rounded,
                 title: 'Shuffle & Assign',
@@ -708,9 +695,8 @@ class _CommitteeDetailScreenState extends ConsumerState<CommitteeDetailScreen> {
                   await Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder:
-                          (context) =>
-                              ShuffleMembersScreen(committee: _committee),
+                      builder: (context) =>
+                          ShuffleMembersScreen(committee: _committee),
                     ),
                   );
                   _loadMembers();

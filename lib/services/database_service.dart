@@ -87,6 +87,10 @@ class DatabaseService {
     }
   }
 
+  List<Member> getMembersByUserId(String userId) {
+    return _memberBox.values.where((m) => m.userId == userId).toList();
+  }
+
   Future<void> deleteMember(String id) async {
     // Delete related payments
     final payments = getPaymentsByMember(id);

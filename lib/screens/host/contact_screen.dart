@@ -8,16 +8,11 @@ class ContactScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text(
-          'Contact Us',
-          style: TextStyle(color: Colors.black87, fontWeight: FontWeight.bold),
-        ),
+        title: const Text('Contact Us'),
         centerTitle: true,
-        backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black87),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -60,6 +55,7 @@ class ContactScreen extends StatelessWidget {
           const SizedBox(height: 24),
 
           _buildContactCard(
+            context: context,
             icon: Icons.email_outlined,
             title: 'Email',
             subtitle: 'msaad.official6@gmail.com',
@@ -76,6 +72,7 @@ class ContactScreen extends StatelessWidget {
           const SizedBox(height: 12),
 
           _buildContactCard(
+            context: context,
             icon: Icons.chat_outlined,
             title: 'WhatsApp',
             subtitle: 'Chat with us',
@@ -86,7 +83,7 @@ class ContactScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: Colors.grey[200]!),
               boxShadow: [
@@ -107,7 +104,6 @@ class ContactScreen extends StatelessWidget {
                     Text(
                       'Quick Help',
                       style: TextStyle(
-                        color: Colors.black87,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -116,18 +112,22 @@ class ContactScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 _buildFaqItem(
+                  context,
                   'How to create a committee?',
                   'Tap the + button on the dashboard and fill in the details.',
                 ),
                 _buildFaqItem(
+                  context,
                   'How to add members?',
                   'Open a committee and tap "Add Member" button.',
                 ),
                 _buildFaqItem(
+                  context,
                   'How to record payments?',
                   'Open payment sheet, tap a cell and select payment status.',
                 ),
                 _buildFaqItem(
+                  context,
                   'How to share with members?',
                   'Use the "Share Code" button in committee details.',
                 ),
@@ -148,6 +148,7 @@ class ContactScreen extends StatelessWidget {
   }
 
   Widget _buildContactCard({
+    required BuildContext context,
     required IconData icon,
     required String title,
     required String subtitle,
@@ -159,9 +160,9 @@ class ContactScreen extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey[200]!),
+          border: Border.all(color: Theme.of(context).dividerColor),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.03),
@@ -187,8 +188,7 @@ class ContactScreen extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
-                      color: Colors.black87,
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
@@ -196,19 +196,22 @@ class ContactScreen extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: TextStyle(color: Colors.grey[600], fontSize: 14),
+                    style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontSize: 14),
                   ),
                 ],
               ),
             ),
-            Icon(Icons.chevron_right, color: Colors.grey[400]),
+            Icon(Icons.chevron_right,
+                color: Theme.of(context).colorScheme.onSurfaceVariant),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildFaqItem(String question, String answer) {
+  Widget _buildFaqItem(BuildContext context, String question, String answer) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
@@ -216,14 +219,16 @@ class ContactScreen extends StatelessWidget {
         children: [
           Text(
             question,
-            style: const TextStyle(
-              color: Colors.black87,
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
           ),
           const SizedBox(height: 4),
-          Text(answer, style: TextStyle(color: Colors.grey[600], fontSize: 13)),
+          Text(answer,
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontSize: 13)),
         ],
       ),
     );

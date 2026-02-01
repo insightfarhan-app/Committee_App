@@ -62,7 +62,8 @@ class _CreateCommitteeScreenState extends State<CreateCommitteeScreen> {
               onPrimary: Colors.white,
               surface: Colors.white,
               onSurface: Colors.black,
-            ), dialogTheme: const DialogThemeData(backgroundColor: Colors.white),
+            ),
+            dialogTheme: const DialogThemeData(backgroundColor: Colors.white),
           ),
           child: child!,
         );
@@ -121,90 +122,88 @@ class _CreateCommitteeScreenState extends State<CreateCommitteeScreen> {
         await showDialog(
           context: context,
           barrierDismissible: false,
-          builder:
-              (context) => AlertDialog(
-                backgroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                title: Column(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: AppTheme.secondaryColor.withOpacity(0.1),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.check_circle_rounded,
-                        color: AppTheme.secondaryColor,
-                        size: 48,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'Kameti Created!',
-                      style: TextStyle(
-                        color: Colors.black87,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                content: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Your committee code is:',
-                      style: TextStyle(color: Colors.grey[600]),
-                    ),
-                    const SizedBox(height: 12),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: 16,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppTheme.primaryColor.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: AppTheme.primaryColor.withOpacity(0.3),
-                        ),
-                      ),
-                      child: Text(
-                        committee.code,
-                        style: GoogleFonts.inter(
-                          fontSize: 32,
-                          fontWeight: FontWeight.bold,
-                          color: AppTheme.primaryColor,
-                          letterSpacing: 4,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Share this code with your members',
-                      style: TextStyle(color: Colors.grey[500], fontSize: 13),
-                    ),
-                  ],
-                ),
-                actions: [
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      Navigator.pop(context, true);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.primaryColor,
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                    ),
-                    child: const Text('Got it!'),
+          builder: (context) => AlertDialog(
+            backgroundColor: Theme.of(context).dialogBackgroundColor,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            title: Column(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: AppTheme.secondaryColor.withOpacity(0.1),
+                    shape: BoxShape.circle,
                   ),
-                ],
+                  child: const Icon(
+                    Icons.check_circle_rounded,
+                    color: AppTheme.secondaryColor,
+                    size: 48,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Kameti Created!',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Your committee code is:',
+                  style: TextStyle(color: Colors.grey[600]),
+                ),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 16,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppTheme.primaryColor.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: AppTheme.primaryColor.withOpacity(0.3),
+                    ),
+                  ),
+                  child: Text(
+                    committee.code,
+                    style: GoogleFonts.inter(
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.primaryColor,
+                      letterSpacing: 4,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Share this code with your members',
+                  style: TextStyle(color: Colors.grey[500], fontSize: 13),
+                ),
+              ],
+            ),
+            actions: [
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  Navigator.pop(context, true);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.primaryColor,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                child: const Text('Got it!'),
               ),
+            ],
+          ),
         );
       }
     } finally {
@@ -219,18 +218,11 @@ class _CreateCommitteeScreenState extends State<CreateCommitteeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Create Committee'),
-        backgroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.black87),
-        titleTextStyle: GoogleFonts.inter(
-          color: Colors.black87,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -274,7 +266,6 @@ class _CreateCommitteeScreenState extends State<CreateCommitteeScreen> {
                 },
               ),
               const SizedBox(height: 20),
-
               TextFormField(
                 controller: _amountController,
                 keyboardType: TextInputType.number,
@@ -322,7 +313,6 @@ class _CreateCommitteeScreenState extends State<CreateCommitteeScreen> {
                 },
               ),
               const SizedBox(height: 20),
-
               Text(
                 'Collection Frequency',
                 style: GoogleFonts.inter(
@@ -335,57 +325,48 @@ class _CreateCommitteeScreenState extends State<CreateCommitteeScreen> {
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children:
-                    _collectionFrequencies.map((freq) {
-                      final isSelected = _collectionFrequency == freq;
-                      return GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            _collectionFrequency = freq;
-                          });
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 12,
-                          ),
-                          decoration: BoxDecoration(
-                            color:
-                                isSelected
-                                    ? AppTheme.primaryColor
-                                    : Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            border:
-                                isSelected
-                                    ? null
-                                    : Border.all(color: Colors.grey[300]!),
-                            boxShadow:
-                                isSelected
-                                    ? [
-                                      BoxShadow(
-                                        color: AppTheme.primaryColor
-                                            .withOpacity(0.3),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 4),
-                                      ),
-                                    ]
-                                    : null,
-                          ),
-                          child: Text(
-                            freq.substring(0, 1).toUpperCase() +
-                                freq.substring(1),
-                            style: GoogleFonts.inter(
-                              fontWeight: FontWeight.w600,
-                              color:
-                                  isSelected ? Colors.white : Colors.grey[600],
-                            ),
-                          ),
+                children: _collectionFrequencies.map((freq) {
+                  final isSelected = _collectionFrequency == freq;
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _collectionFrequency = freq;
+                      });
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color:
+                            isSelected ? AppTheme.primaryColor : Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: isSelected
+                            ? null
+                            : Border.all(color: Colors.grey[300]!),
+                        boxShadow: isSelected
+                            ? [
+                                BoxShadow(
+                                  color: AppTheme.primaryColor.withOpacity(0.3),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ]
+                            : null,
+                      ),
+                      child: Text(
+                        freq.substring(0, 1).toUpperCase() + freq.substring(1),
+                        style: GoogleFonts.inter(
+                          fontWeight: FontWeight.w600,
+                          color: isSelected ? Colors.white : Colors.grey[600],
                         ),
-                      );
-                    }).toList(),
+                      ),
+                    ),
+                  );
+                }).toList(),
               ),
               const SizedBox(height: 24),
-
               Text(
                 'Payout Frequency (Rounds)',
                 style: GoogleFonts.inter(
@@ -398,65 +379,57 @@ class _CreateCommitteeScreenState extends State<CreateCommitteeScreen> {
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children:
-                    _payoutFrequencies.map((freq) {
-                      final isSelected = _payoutFrequency == freq;
-                      return GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            _payoutFrequency = freq;
-                            if (freq == 'daily') _intervalController.text = '1';
-                            if (freq == 'weekly') {
-                              _intervalController.text = '7';
-                            }
-                            if (freq == 'monthly') {
-                              _intervalController.text = '30';
-                            }
-                          });
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 12,
-                          ),
-                          decoration: BoxDecoration(
-                            color:
-                                isSelected
-                                    ? AppTheme.primaryColor
-                                    : Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            border:
-                                isSelected
-                                    ? null
-                                    : Border.all(color: Colors.grey[300]!),
-                            boxShadow:
-                                isSelected
-                                    ? [
-                                      BoxShadow(
-                                        color: AppTheme.primaryColor
-                                            .withOpacity(0.3),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 4),
-                                      ),
-                                    ]
-                                    : null,
-                          ),
-                          child: Text(
-                            freq == 'custom'
-                                ? 'Custom'
-                                : freq.substring(0, 1).toUpperCase() +
-                                    freq.substring(1),
-                            style: GoogleFonts.inter(
-                              fontWeight: FontWeight.w600,
-                              color:
-                                  isSelected ? Colors.white : Colors.grey[600],
-                            ),
-                          ),
+                children: _payoutFrequencies.map((freq) {
+                  final isSelected = _payoutFrequency == freq;
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        _payoutFrequency = freq;
+                        if (freq == 'daily') _intervalController.text = '1';
+                        if (freq == 'weekly') {
+                          _intervalController.text = '7';
+                        }
+                        if (freq == 'monthly') {
+                          _intervalController.text = '30';
+                        }
+                      });
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color:
+                            isSelected ? AppTheme.primaryColor : Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: isSelected
+                            ? null
+                            : Border.all(color: Colors.grey[300]!),
+                        boxShadow: isSelected
+                            ? [
+                                BoxShadow(
+                                  color: AppTheme.primaryColor.withOpacity(0.3),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ]
+                            : null,
+                      ),
+                      child: Text(
+                        freq == 'custom'
+                            ? 'Custom'
+                            : freq.substring(0, 1).toUpperCase() +
+                                freq.substring(1),
+                        style: GoogleFonts.inter(
+                          fontWeight: FontWeight.w600,
+                          color: isSelected ? Colors.white : Colors.grey[600],
                         ),
-                      );
-                    }).toList(),
+                      ),
+                    ),
+                  );
+                }).toList(),
               ),
-
               if (_payoutFrequency == 'custom') ...[
                 const SizedBox(height: 20),
                 TextFormField(
@@ -505,7 +478,6 @@ class _CreateCommitteeScreenState extends State<CreateCommitteeScreen> {
                 ),
               ],
               const SizedBox(height: 24),
-
               Text(
                 'Start Date',
                 style: GoogleFonts.inter(
@@ -550,7 +522,6 @@ class _CreateCommitteeScreenState extends State<CreateCommitteeScreen> {
                 ),
               ),
               const SizedBox(height: 40),
-
               ElevatedButton(
                 onPressed: _isLoading ? null : _createCommittee,
                 style: ElevatedButton.styleFrom(
@@ -562,23 +533,22 @@ class _CreateCommitteeScreenState extends State<CreateCommitteeScreen> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child:
-                    _isLoading
-                        ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                        : const Text(
-                          'Create Committee',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
+                child: _isLoading
+                    ? const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
                         ),
+                      )
+                    : const Text(
+                        'Create Committee',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
               ),
             ],
           ),

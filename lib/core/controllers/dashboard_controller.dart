@@ -9,9 +9,9 @@ import 'package:committee_app/services/sync_service.dart';
 import 'package:flutter/material.dart';
 
 /// Controller for dashboard business logic
-/// 
+///
 /// Separates sync, load, and committee management logic from UI.
-/// 
+///
 /// Usage:
 /// ```dart
 /// final controller = DashboardController();
@@ -37,25 +37,28 @@ class DashboardController extends ChangeNotifier {
   bool get isSyncing => _isSyncing;
   bool get isEmailVerified => _isEmailVerified;
   String get userId => _authService.currentUser?.uid ?? '';
-  String get displayName => _authService.currentUser?.displayName ?? 
-                            _authService.currentUser?.email?.split('@')[0] ?? 'Host';
+  String get displayName =>
+      _authService.currentUser?.displayName ??
+      _authService.currentUser?.email?.split('@')[0] ??
+      'Host';
   String get email => _authService.currentUser?.email ?? 'Anonymous User';
-  bool get needsEmailVerification => _authService.currentUser != null && 
-                                      !_authService.currentUser!.emailVerified;
+  bool get needsEmailVerification =>
+      _authService.currentUser != null &&
+      !_authService.currentUser!.emailVerified;
 
   /// Initialize controller - call in initState
   Future<void> initialize() async {
     loadCommittees();
-    
+
     // Start real-time sync listener
     if (userId.isNotEmpty) {
-      _realtimeSyncService.onDataChanged = loadCommittees;
+      _realtimeSyncService.addListener(loadCommittees);
       _realtimeSyncService.startListening(userId);
     }
-    
+
     // Trigger silent sync
     await syncDataSilent();
-    
+
     // Start email verification check
     _startEmailVerificationCheck();
   }
@@ -63,12 +66,14 @@ class DashboardController extends ChangeNotifier {
   /// Dispose controller - call in dispose
   void disposeController() {
     _emailVerificationTimer?.cancel();
+    _realtimeSyncService.removeListener(loadCommittees);
     _realtimeSyncService.stopListening();
   }
 
   void _startEmailVerificationCheck() {
     if (needsEmailVerification) {
-      _emailVerificationTimer = Timer.periodic(const Duration(seconds: 3), (timer) async {
+      _emailVerificationTimer =
+          Timer.periodic(const Duration(seconds: 3), (timer) async {
         await _authService.reloadUser();
         if (_authService.isEmailVerified) {
           timer.cancel();
@@ -105,7 +110,9 @@ class DashboardController extends ChangeNotifier {
 
   /// Sync with result for UI feedback
   Future<SyncResult> syncData() async {
-    if (_isSyncing) return SyncResult(success: false, message: 'Already syncing');
+    if (_isSyncing) {
+      return SyncResult(success: false, message: 'Already syncing');
+    }
 
     _isSyncing = true;
     notifyListeners();
@@ -160,14 +167,18 @@ class DashboardController extends ChangeNotifier {
 
   /// Get member names for a specific committee
   List<String> getMemberNames(String committeeId) {
-    return _dbService.getMembersByCommittee(committeeId).map((m) => m.name).toList();
+    return _dbService
+        .getMembersByCommittee(committeeId)
+        .map((m) => m.name)
+        .toList();
   }
 
   /// Get this month's potential collection
   double getThisMonthCollection() {
     double total = 0;
     for (var committee in _activeCommittees) {
-      total += committee.contributionAmount * _dbService.getMembersByCommittee(committee.id).length;
+      total += committee.contributionAmount *
+          _dbService.getMembersByCommittee(committee.id).length;
     }
     return total;
   }

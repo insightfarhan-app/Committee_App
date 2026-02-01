@@ -44,85 +44,99 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final createdAt = user?.metadata.creationTime;
 
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: Text('profile'.tr),
         centerTitle: true,
-        backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black87),
-        titleTextStyle: GoogleFonts.inter(
-          color: Colors.black87,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
             const SizedBox(height: 20),
-            Container(
-              width: 100,
-              height: 100,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [AppTheme.primaryColor, AppTheme.primaryDark],
-                ),
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.primaryColor.withOpacity(0.3),
-                    blurRadius: 20,
-                    offset: const Offset(0, 8),
+            user?.photoURL != null && user!.photoURL!.isNotEmpty
+                ? Container(
+                    width: 100,
+                    height: 100,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppTheme.primaryColor.withOpacity(0.3),
+                          blurRadius: 20,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: CircleAvatar(
+                      radius: 50,
+                      backgroundImage: NetworkImage(user.photoURL!),
+                      backgroundColor: Colors.grey[200],
+                      onBackgroundImageError: (_, __) {},
+                    ),
+                  )
+                : Container(
+                    width: 100,
+                    height: 100,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [AppTheme.primaryColor, AppTheme.primaryDark],
+                      ),
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppTheme.primaryColor.withOpacity(0.3),
+                          blurRadius: 20,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Center(
+                      child: Text(
+                        displayName.isNotEmpty
+                            ? displayName[0].toUpperCase()
+                            : '?',
+                        style: GoogleFonts.inter(
+                          fontSize: 40,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
                   ),
-                ],
-              ),
-              child: Center(
-                child: Text(
-                  displayName.isNotEmpty ? displayName[0].toUpperCase() : '?',
-                  style: GoogleFonts.inter(
-                    fontSize: 40,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-            ),
             const SizedBox(height: 20),
             Text(
               displayName,
               style: GoogleFonts.inter(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Colors.black87,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             const SizedBox(height: 4),
             Text(
               email,
-              style: GoogleFonts.inter(fontSize: 14, color: Colors.grey[600]),
+              style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 40),
-
             _buildInfoCard(
               icon: Icons.email_outlined,
               label: 'Email',
               value: email,
             ),
             const SizedBox(height: 12),
-
             if (createdAt != null)
               _buildInfoCard(
                 icon: Icons.calendar_today_outlined,
                 label: 'member_since'.tr,
                 value: '${createdAt.day}/${createdAt.month}/${createdAt.year}',
               ),
-
             const SizedBox(height: 32),
-
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
@@ -147,46 +161,45 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
             ),
-
             const SizedBox(height: 16),
-
             const SizedBox(height: 40),
-
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
                 onPressed: () async {
                   final confirm = await showDialog<bool>(
                     context: context,
-                    builder:
-                        (context) => AlertDialog(
-                          backgroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          title: const Text(
-                            'Logout?',
-                            style: TextStyle(color: Colors.black87),
-                          ),
-                          content: Text(
-                            'Are you sure you want to logout? Your local data will be cleared.',
-                            style: TextStyle(color: Colors.grey[600]),
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context, false),
-                              child: const Text('Cancel'),
-                            ),
-                            ElevatedButton(
-                              onPressed: () => Navigator.pop(context, true),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppTheme.errorColor,
-                                foregroundColor: Colors.white,
-                              ),
-                              child: const Text('Logout'),
-                            ),
-                          ],
+                    builder: (context) => AlertDialog(
+                      backgroundColor: Theme.of(context).dialogBackgroundColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      title: Text(
+                        'Logout?',
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface),
+                      ),
+                      content: Text(
+                        'Are you sure you want to logout? Your local data will be cleared.',
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context, false),
+                          child: const Text('Cancel'),
                         ),
+                        ElevatedButton(
+                          onPressed: () => Navigator.pop(context, true),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppTheme.errorColor,
+                            foregroundColor: Colors.white,
+                          ),
+                          child: const Text('Logout'),
+                        ),
+                      ],
+                    ),
                   );
 
                   if (confirm == true) {
@@ -215,12 +228,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: 16),
-
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
-                onPressed:
-                    () => _showChangePasswordDialog(context, authService),
+                onPressed: () =>
+                    _showChangePasswordDialog(context, authService),
                 icon: const Icon(Icons.lock_outline),
                 label: const Text('Change Password'),
                 style: OutlinedButton.styleFrom(
@@ -234,7 +246,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: 16),
-
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
@@ -252,10 +263,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: 40),
-
             Text(
               'Kameti ${_appVersion.isEmpty ? "" : _appVersion}',
-              style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+              style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
           ],
         ),
@@ -272,9 +284,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Theme.of(context).dividerColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -300,7 +312,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 Text(
                   label,
-                  style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+                  style: TextStyle(
+                      fontSize: 12,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
                 const SizedBox(height: 2),
                 Text(
@@ -308,7 +322,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   style: GoogleFonts.inter(
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
-                    color: valueColor ?? Colors.black87,
+                    color:
+                        valueColor ?? Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ],
@@ -328,73 +343,75 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     showDialog(
       context: context,
-      builder:
-          (dialogContext) => AlertDialog(
-            backgroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: Theme.of(context).dialogBackgroundColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        title: Row(
+          children: [
+            const Icon(Icons.lock_outline, color: AppTheme.primaryColor),
+            const SizedBox(width: 8),
+            Text(
+              'Change Password',
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
             ),
-            title: const Row(
-              children: [
-                Icon(Icons.lock_outline, color: AppTheme.primaryColor),
-                SizedBox(width: 8),
-                Text(
-                  'Change Password',
-                  style: TextStyle(color: Colors.black87),
-                ),
-              ],
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'We will send a password reset link to:',
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'We will send a password reset link to:',
-                  style: TextStyle(color: Colors.grey[600]),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  user.email!,
-                  style: const TextStyle(
-                    color: AppTheme.primaryColor,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Click the link in the email to set a new password.',
-                  style: TextStyle(color: Colors.grey[600], fontSize: 13),
-                ),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialogContext),
-                child: const Text('Cancel'),
+            const SizedBox(height: 8),
+            Text(
+              user.email!,
+              style: const TextStyle(
+                color: AppTheme.primaryColor,
+                fontWeight: FontWeight.bold,
               ),
-              ElevatedButton(
-                onPressed: () async {
-                  try {
-                    await authService.resetPassword(user.email!);
-                    if (mounted) {
-                      Navigator.pop(dialogContext);
-                      ToastService.success(
-                        context,
-                        'Password reset email sent to ${user.email}',
-                      );
-                    }
-                  } catch (e) {
-                    ToastService.error(context, e.toString());
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.primaryColor,
-                  foregroundColor: Colors.white,
-                ),
-                child: const Text('Send Reset Email'),
-              ),
-            ],
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Click the link in the email to set a new password.',
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  fontSize: 13),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
           ),
+          ElevatedButton(
+            onPressed: () async {
+              try {
+                await authService.resetPassword(user.email!);
+                if (mounted) {
+                  Navigator.pop(dialogContext);
+                  ToastService.success(
+                    context,
+                    'Password reset email sent to ${user.email}',
+                  );
+                }
+              } catch (e) {
+                ToastService.error(context, e.toString());
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.primaryColor,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Send Reset Email'),
+          ),
+        ],
+      ),
     );
   }
 
@@ -406,178 +423,181 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     showDialog(
       context: context,
-      builder:
-          (dialogContext) => AlertDialog(
-            backgroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: Theme.of(context).dialogBackgroundColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        title: const Row(
+          children: [
+            Icon(Icons.warning_rounded, color: AppTheme.errorColor),
+            SizedBox(width: 8),
+            Text(
+              'Delete Account?',
             ),
-            title: const Row(
-              children: [
-                Icon(Icons.warning_rounded, color: AppTheme.errorColor),
-                SizedBox(width: 8),
-                Text(
-                  'Delete Account?',
-                  style: TextStyle(color: Colors.black87),
+          ],
+        ),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'This will permanently delete:',
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: 12),
+              _buildDeleteItem('Your account'),
+              _buildDeleteItem('All your committees'),
+              _buildDeleteItem('All member data'),
+              _buildDeleteItem('All payment records'),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppTheme.errorColor.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
                 ),
-              ],
-            ),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'This will permanently delete:',
-                    style: TextStyle(color: Colors.grey[600]),
-                  ),
-                  const SizedBox(height: 12),
-                  _buildDeleteItem('Your account'),
-                  _buildDeleteItem('All your committees'),
-                  _buildDeleteItem('All member data'),
-                  _buildDeleteItem('All payment records'),
-                  const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: AppTheme.errorColor.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(8),
+                child: const Row(
+                  children: [
+                    Icon(
+                      Icons.info_outline,
+                      color: AppTheme.errorColor,
+                      size: 18,
                     ),
-                    child: const Row(
-                      children: [
-                        Icon(
-                          Icons.info_outline,
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'This action cannot be undone!',
+                        style: TextStyle(
                           color: AppTheme.errorColor,
-                          size: 18,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
                         ),
-                        SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            'This action cannot be undone!',
-                            style: TextStyle(
-                              color: AppTheme.errorColor,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    'Enter your password to confirm:',
-                    style: TextStyle(color: Colors.grey[600], fontSize: 12),
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: passwordController,
-                    obscureText: true,
-                    style: const TextStyle(color: Colors.black87),
-                    decoration: InputDecoration(
-                      hintText: 'Password',
-                      hintStyle: TextStyle(color: Colors.grey[400]),
-                      prefixIcon: Icon(
-                        Icons.lock_outline,
-                        color: Colors.grey[600],
-                      ),
-                      filled: true,
-                      fillColor: Colors.grey[100],
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide.none,
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialogContext),
-                child: const Text('Cancel'),
-              ),
-              ElevatedButton(
-                onPressed: () async {
-                  final password = passwordController.text.trim();
-                  if (password.isEmpty) {
-                    ToastService.warning(context, 'Please enter your password');
-                    return;
-                  }
-
-                  Navigator.pop(dialogContext);
-
-                  showDialog(
-                    context: context,
-                    barrierDismissible: false,
-                    builder:
-                        (ctx) => const AlertDialog(
-                          backgroundColor: Colors.white,
-                          content: Row(
-                            children: [
-                              CircularProgressIndicator(),
-                              SizedBox(width: 16),
-                              Text(
-                                'Deleting account...',
-                                style: TextStyle(color: Colors.black87),
-                              ),
-                            ],
-                          ),
-                        ),
-                  );
-
-                  try {
-                    final email = user?.email ?? '';
-                    final credential = EmailAuthProvider.credential(
-                      email: email,
-                      password: password,
-                    );
-                    await user?.reauthenticateWithCredential(credential);
-
-                    final hostId = user?.uid ?? '';
-                    final committees = dbService.getHostedCommittees(hostId);
-                    for (final committee in committees) {
-                      await syncService.deleteCommitteeFromCloud(committee.id);
-                    }
-
-                    await authService.deleteAccount();
-
-                    if (context.mounted) {
-                      Navigator.pop(context);
-                      Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const HomeScreen(),
-                        ),
-                        (route) => false,
-                      );
-                    }
-                  } catch (e) {
-                    if (context.mounted) {
-                      Navigator.pop(context);
-                      var errorMsg = 'Failed to delete account';
-                      final errorStr = e.toString().toLowerCase();
-                      if (errorStr.contains('wrong-password') ||
-                          errorStr.contains('invalid-credential') ||
-                          errorStr.contains('incorrect')) {
-                        errorMsg = 'Incorrect password. Please try again.';
-                      } else if (errorStr.contains('too-many-requests')) {
-                        errorMsg = 'Too many attempts. Please try later.';
-                      } else if (errorStr.contains('network')) {
-                        errorMsg = 'Network error. Check your connection.';
-                      }
-                      ToastService.error(context, errorMsg);
-                    }
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.errorColor,
-                  foregroundColor: Colors.white,
+                  ],
                 ),
-                child: const Text('Delete Forever'),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'Enter your password to confirm:',
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    fontSize: 12),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: passwordController,
+                obscureText: true,
+                style:
+                    TextStyle(color: Theme.of(context).colorScheme.onSurface),
+                decoration: InputDecoration(
+                  hintText: 'Password',
+                  hintStyle: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  prefixIcon: Icon(
+                    Icons.lock_outline,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                  filled: true,
+                  fillColor: Theme.of(context).inputDecorationTheme.fillColor,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
               ),
             ],
           ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              final password = passwordController.text.trim();
+              if (password.isEmpty) {
+                ToastService.warning(context, 'Please enter your password');
+                return;
+              }
+
+              Navigator.pop(dialogContext);
+
+              showDialog(
+                context: context,
+                barrierDismissible: false,
+                builder: (ctx) => AlertDialog(
+                  backgroundColor: Theme.of(context).dialogBackgroundColor,
+                  content: Row(
+                    children: [
+                      CircularProgressIndicator(),
+                      SizedBox(width: 16),
+                      Text(
+                        'Deleting account...',
+                        style: TextStyle(
+                            color: Theme.of(context).colorScheme.onSurface),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+
+              try {
+                final email = user?.email ?? '';
+                final credential = EmailAuthProvider.credential(
+                  email: email,
+                  password: password,
+                );
+                await user?.reauthenticateWithCredential(credential);
+
+                final hostId = user?.uid ?? '';
+                final committees = dbService.getHostedCommittees(hostId);
+                for (final committee in committees) {
+                  await syncService.deleteCommitteeFromCloud(committee.id);
+                }
+
+                await authService.deleteAccount();
+
+                if (context.mounted) {
+                  Navigator.pop(context);
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const HomeScreen(),
+                    ),
+                    (route) => false,
+                  );
+                }
+              } catch (e) {
+                if (context.mounted) {
+                  Navigator.pop(context);
+                  var errorMsg = 'Failed to delete account';
+                  final errorStr = e.toString().toLowerCase();
+                  if (errorStr.contains('wrong-password') ||
+                      errorStr.contains('invalid-credential') ||
+                      errorStr.contains('incorrect')) {
+                    errorMsg = 'Incorrect password. Please try again.';
+                  } else if (errorStr.contains('too-many-requests')) {
+                    errorMsg = 'Too many attempts. Please try later.';
+                  } else if (errorStr.contains('network')) {
+                    errorMsg = 'Network error. Check your connection.';
+                  }
+                  ToastService.error(context, errorMsg);
+                }
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.errorColor,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Delete Forever'),
+          ),
+        ],
+      ),
     );
   }
 
@@ -592,7 +612,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             size: 16,
           ),
           const SizedBox(width: 8),
-          Text(text, style: TextStyle(color: Colors.grey[700])),
+          Text(text,
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ],
       ),
     );

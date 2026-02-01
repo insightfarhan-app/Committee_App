@@ -159,6 +159,11 @@ class SyncService {
       if (localMember == null) {
         shouldDownload = true;
       } else {
+        // Compare userId changes
+        if (cloudMember.userId != localMember.userId) {
+          shouldDownload = true;
+        }
+
         // Compare payout status
         if (cloudMember.hasReceivedPayout != localMember.hasReceivedPayout) {
           // Payout status differs - use timestamps to decide

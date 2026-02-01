@@ -15,9 +15,9 @@ class AppColors {
   static const Color warning = Color(0xFFF59E0B);
   static const Color info = Color(0xFF3B82F6);
 
-  static const Color darkBg = Color(0xFFFFFFFF);
-  static const Color darkSurface = Color(0xFFF8FAFC);
-  static const Color darkCard = Color(0xFFFFFFFF);
+  static const Color darkBg = Color(0xFF0F172A); // Very dark blue-grey
+  static const Color darkSurface = Color(0xFF1E293B); // Dark blue-grey surface
+  static const Color darkCard = Color(0xFF1E293B); // Dark card background
 
   static const Color lightBg = Color(0xFFFFFFFF);
   static const Color lightSurface = Color(0xFFF8FAFC);

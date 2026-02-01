@@ -88,39 +88,38 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
   void _showDeleteConfirmation(int index, String name) {
     showDialog(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            backgroundColor: Colors.white,
-            title: const Text(
-              'Remove from Recent',
-              style: TextStyle(color: Colors.black87),
-            ),
-            content: Text(
-              'Remove "$name" from your recent kametis?',
-              style: TextStyle(color: Colors.grey[600]),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  _deleteRecentCommittee(index);
-                },
-                style: TextButton.styleFrom(foregroundColor: Colors.red),
-                child: const Text('Remove'),
-              ),
-            ],
+      builder: (context) => AlertDialog(
+        backgroundColor: Theme.of(context).dialogBackgroundColor,
+        title: Text(
+          'Remove from Recent',
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+        ),
+        content: Text(
+          'Remove "$name" from your recent kametis?',
+          style:
+              TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
           ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _deleteRecentCommittee(index);
+            },
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: const Text('Remove'),
+          ),
+        ],
+      ),
     );
   }
 
   Future<void> _viewPayments({String? code, String? member}) async {
     final committeeCode = code ?? _committeeCodeController.text.trim();
-    final memberCode =
-        member?.toUpperCase() ??
+    final memberCode = member?.toUpperCase() ??
         _memberCodeController.text.trim().toUpperCase();
 
     if (committeeCode.isEmpty || memberCode.isEmpty) {
@@ -174,11 +173,10 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder:
-                (context) => PaymentSheetScreen(
-                  committee: committee,
-                  viewAsMember: memberObj,
-                ),
+            builder: (context) => PaymentSheetScreen(
+              committee: committee,
+              viewAsMember: memberObj,
+            ),
           ),
         );
       }
@@ -200,16 +198,11 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text(
-          'View Payments',
-          style: TextStyle(color: Colors.black87, fontWeight: FontWeight.bold),
-        ),
+        title: const Text('View Payments'),
         centerTitle: true,
-        backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black87),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),
@@ -217,7 +210,6 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 20),
-
             if (_recentCommittees.isNotEmpty) ...[
               Text(
                 'Recent Kametis',
@@ -278,11 +270,10 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
                             color: Colors.red,
                             size: 20,
                           ),
-                          onPressed:
-                              () => _showDeleteConfirmation(
-                                index,
-                                item['name'] ?? 'this kameti',
-                              ),
+                          onPressed: () => _showDeleteConfirmation(
+                            index,
+                            item['name'] ?? 'this kameti',
+                          ),
                           tooltip: 'Remove from recent',
                         ),
                         const Icon(Icons.chevron_right, color: Colors.grey),
@@ -295,7 +286,6 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
               const Divider(color: Colors.grey),
               const SizedBox(height: 24),
             ],
-
             Center(
               child: Container(
                 width: 80,
@@ -318,7 +308,7 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
                 style: GoogleFonts.inter(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             ),
@@ -330,7 +320,6 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
               ),
             ),
             const SizedBox(height: 32),
-
             if (_errorMessage != null)
               Container(
                 padding: const EdgeInsets.all(12),
@@ -362,7 +351,6 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
                   ],
                 ),
               ),
-
             TextFormField(
               controller: _committeeCodeController,
               keyboardType: TextInputType.number,
@@ -395,7 +383,6 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
               ),
             ),
             const SizedBox(height: 16),
-
             TextFormField(
               controller: _memberCodeController,
               textCapitalization: TextCapitalization.characters,
@@ -442,20 +429,18 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
               ),
             ),
             const SizedBox(height: 32),
-
             ElevatedButton.icon(
               onPressed: _isLoading ? null : () => _viewPayments(),
-              icon:
-                  _isLoading
-                      ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                      : const Icon(Icons.visibility, color: Colors.white),
+              icon: _isLoading
+                  ? const SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  : const Icon(Icons.visibility, color: Colors.white),
               label: Text(
                 _isLoading ? 'Loading...' : 'View My Payments',
                 style: const TextStyle(
@@ -473,7 +458,6 @@ class _JoinCommitteeScreenState extends State<JoinCommitteeScreen> {
               ),
             ),
             const SizedBox(height: 24),
-
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(

@@ -26,13 +26,14 @@ class MemberAdapter extends TypeAdapter<Member> {
       hasReceivedPayout: fields[6] as bool,
       payoutDate: fields[7] as DateTime?,
       createdAt: fields[8] as DateTime,
+      userId: fields[9] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, Member obj) {
     writer
-      ..writeByte(9)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -50,7 +51,9 @@ class MemberAdapter extends TypeAdapter<Member> {
       ..writeByte(7)
       ..write(obj.payoutDate)
       ..writeByte(8)
-      ..write(obj.createdAt);
+      ..write(obj.createdAt)
+      ..writeByte(9)
+      ..write(obj.userId);
   }
 
   @override

@@ -1,8 +1,8 @@
 import 'package:committee_app/features/auth/presentation/login_screen.dart';
+import 'package:committee_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:committee_app/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('LoginScreen renders all necessary fields',

@@ -16,15 +16,14 @@ service cloud.firestore {
     
     // COMMITTEES collection
     match /committees/{committeeId} {
-      // Allow read if user is the host OR if user has the committee code (for joining)
-      allow read: if isAuthenticated() && 
-                     (resource.data.hostId == request.auth.uid || 
-                      request.auth != null);
+      // Allow read if user is authenticated (for joining via code)
+      allow read: if isAuthenticated();
       
-      // Allow create/update only if user is the host
+      // Allow create only if user is setting themselves as host
       allow create: if isAuthenticated() && 
                        request.resource.data.hostId == request.auth.uid;
       
+      // Allow update only if user is the host
       allow update: if isAuthenticated() && 
                        resource.data.hostId == request.auth.uid;
       
@@ -35,10 +34,10 @@ service cloud.firestore {
     
     // MEMBERS collection
     match /members/{memberId} {
-      // Allow read if user is the committee host OR the member themselves
+      // Allow read if user is the committee host OR the member themselves (if userId is set)
       allow read: if isAuthenticated() && 
                      (isCommitteeHost(resource.data.committeeId) || 
-                      resource.data.userId == request.auth.uid);
+                      (resource.data.userId != null && resource.data.userId == request.auth.uid));
       
       // Allow create/update/delete only if user is the committee host
       allow create, update, delete: if isAuthenticated() && 

@@ -31,6 +31,10 @@ class Member extends HiveObject {
   @HiveField(8)
   final DateTime createdAt;
 
+  @HiveField(9)
+  final String?
+      userId; // Firebase Auth UID - optional for backward compatibility
+
   Member({
     required this.id,
     required this.committeeId,
@@ -41,6 +45,7 @@ class Member extends HiveObject {
     this.hasReceivedPayout = false,
     this.payoutDate,
     required this.createdAt,
+    this.userId,
   });
 
   Map<String, dynamic> toJson() {
@@ -54,6 +59,7 @@ class Member extends HiveObject {
       'hasReceivedPayout': hasReceivedPayout,
       'payoutDate': payoutDate?.toIso8601String(),
       'createdAt': createdAt.toIso8601String(),
+      'userId': userId,
     };
   }
 
@@ -70,6 +76,7 @@ class Member extends HiveObject {
           ? DateTime.parse(json['payoutDate'])
           : null,
       createdAt: DateTime.parse(json['createdAt']),
+      userId: json['userId'],
     );
   }
 
@@ -80,6 +87,7 @@ class Member extends HiveObject {
     bool? hasReceivedPayout,
     DateTime? payoutDate,
     bool clearPayoutDate = false,
+    String? userId,
   }) {
     return Member(
       id: id,
@@ -91,6 +99,7 @@ class Member extends HiveObject {
       hasReceivedPayout: hasReceivedPayout ?? this.hasReceivedPayout,
       payoutDate: clearPayoutDate ? null : (payoutDate ?? this.payoutDate),
       createdAt: createdAt,
+      userId: userId ?? this.userId,
     );
   }
 }

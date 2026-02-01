@@ -28,18 +28,11 @@ class _AboutScreenState extends State<AboutScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('About'),
         centerTitle: true,
-        backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black87),
-        titleTextStyle: const TextStyle(
-          color: Colors.black87,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -98,14 +91,12 @@ class _AboutScreenState extends State<AboutScreen> {
             ),
           ),
           const SizedBox(height: 24),
-
           _buildSection(
             'About the App',
             'Kameti is your all-in-one solution for managing rotating savings committees (ROSCA). '
                 'Whether you\'re a host organizing multiple committees or a member tracking your payments, '
                 'our app makes it simple to stay organized.',
           ),
-
           _buildSection(
             'Key Features',
             '• Create and manage multiple committees\n'
@@ -117,7 +108,6 @@ class _AboutScreenState extends State<AboutScreen> {
                 '• Export data to PDF',
           ),
           const SizedBox(height: 24),
-
           Center(
             child: Column(
               children: [
@@ -143,9 +133,9 @@ class _AboutScreenState extends State<AboutScreen> {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: Theme.of(context).dividerColor),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.03),
@@ -159,14 +149,16 @@ class _AboutScreenState extends State<AboutScreen> {
         children: [
           Text(
             title,
-            style: const TextStyle(
-              color: Colors.black87,
+            style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
           ),
           const SizedBox(height: 12),
-          Text(content, style: TextStyle(color: Colors.grey[600], height: 1.6)),
+          Text(content,
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  height: 1.6)),
         ],
       ),
     );

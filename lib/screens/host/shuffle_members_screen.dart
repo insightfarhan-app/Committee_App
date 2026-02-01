@@ -132,49 +132,47 @@ class _ShuffleMembersScreenState extends State<ShuffleMembersScreen>
 
     final result = await showDialog<int>(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            backgroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+      builder: (context) => AlertDialog(
+        backgroundColor: Theme.of(context).dialogBackgroundColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        title: Text(
+          'Set Order for ${member.name}',
+        ),
+        content: TextField(
+          controller: controller,
+          keyboardType: TextInputType.number,
+          autofocus: true,
+          decoration: InputDecoration(
+            labelText: 'Payout Order',
+            hintText: 'e.g., 1',
+            helperText: 'Enter 1 to ${_members.length}',
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
             ),
-            title: Text(
-              'Set Order for ${member.name}',
-              style: const TextStyle(color: Colors.black87),
-            ),
-            content: TextField(
-              controller: controller,
-              keyboardType: TextInputType.number,
-              autofocus: true,
-              decoration: InputDecoration(
-                labelText: 'Payout Order',
-                hintText: 'e.g., 1',
-                helperText: 'Enter 1 to ${_members.length}',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  final value = int.tryParse(controller.text);
-                  if (value != null && value >= 1 && value <= _members.length) {
-                    Navigator.pop(context, value);
-                  }
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.primaryColor,
-                  foregroundColor: Colors.white,
-                ),
-                child: const Text('Save'),
-              ),
-            ],
           ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              final value = int.tryParse(controller.text);
+              if (value != null && value >= 1 && value <= _members.length) {
+                Navigator.pop(context, value);
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.primaryColor,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
     );
 
     if (result != null) {
@@ -213,41 +211,33 @@ class _ShuffleMembersScreenState extends State<ShuffleMembersScreen>
     final receivedCount = _members.where((m) => m.hasReceivedPayout).length;
 
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Payout Order'),
         centerTitle: true,
-        backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black87),
-        titleTextStyle: GoogleFonts.inter(
-          color: Colors.black87,
-          fontSize: 20,
-          fontWeight: FontWeight.bold,
-        ),
         leadingWidth: _isReordering ? 80 : null,
-        leading:
-            _isReordering
-                ? GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      _isReordering = false;
-                      _loadMembers();
-                    });
-                  },
-                  child: Container(
-                    alignment: Alignment.center,
-                    child: Text(
-                      'Cancel',
-                      style: TextStyle(
-                        color: Colors.grey[600],
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
+        leading: _isReordering
+            ? GestureDetector(
+                onTap: () {
+                  setState(() {
+                    _isReordering = false;
+                    _loadMembers();
+                  });
+                },
+                child: Container(
+                  alignment: Alignment.center,
+                  child: Text(
+                    'Cancel',
+                    style: TextStyle(
+                      color: Colors.grey[600],
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                )
-                : null,
+                ),
+              )
+            : null,
         actions: [
           if (hasShuffle)
             Container(
@@ -261,188 +251,182 @@ class _ShuffleMembersScreenState extends State<ShuffleMembersScreen>
                 icon: Icon(
                   _isReordering ? Icons.check : Icons.edit,
                   size: 18,
-                  color:
-                      _isReordering
-                          ? AppTheme.secondaryColor
-                          : Colors.grey[600],
+                  color: _isReordering
+                      ? AppTheme.secondaryColor
+                      : Colors.grey[600],
                 ),
                 label: Text(
                   _isReordering ? 'Done' : 'Edit',
                   style: TextStyle(
-                    color:
-                        _isReordering
-                            ? AppTheme.secondaryColor
-                            : Colors.grey[600],
+                    color: _isReordering
+                        ? AppTheme.secondaryColor
+                        : Colors.grey[600],
                   ),
                 ),
               ),
             ),
         ],
       ),
-      body:
-          _members.isEmpty
-              ? _buildEmptyState()
-              : CustomScrollView(
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Container(
-                      margin: const EdgeInsets.all(16),
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [AppTheme.primaryColor, AppTheme.primaryDark],
-                        ),
-                        borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppTheme.primaryColor.withOpacity(0.3),
-                            blurRadius: 15,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
+      body: _members.isEmpty
+          ? _buildEmptyState()
+          : CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Container(
+                    margin: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [AppTheme.primaryColor, AppTheme.primaryDark],
                       ),
-                      child: Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              _buildStatColumn(
-                                '${_members.length}',
-                                'Members',
-                                Icons.people_outline,
-                              ),
-                              Container(
-                                height: 40,
-                                width: 1,
-                                color: Colors.white24,
-                              ),
-                              _buildStatColumn(
-                                '$receivedCount',
-                                'Received',
-                                Icons.check_circle_outline,
-                              ),
-                              Container(
-                                height: 40,
-                                width: 1,
-                                color: Colors.white24,
-                              ),
-                              _buildStatColumn(
-                                '${_members.length - receivedCount}',
-                                'Pending',
-                                Icons.pending_outlined,
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 20),
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton.icon(
-                              onPressed: _isShuffling ? null : _shuffleMembers,
-                              icon:
-                                  _isShuffling
-                                      ? const SizedBox(
-                                        width: 18,
-                                        height: 18,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          color: AppTheme.primaryColor,
-                                        ),
-                                      )
-                                      : const Icon(
-                                        Icons.shuffle_rounded,
-                                        size: 20,
-                                      ),
-                              label: Text(
-                                _isShuffling
-                                    ? 'Shuffling...'
-                                    : hasShuffle
-                                    ? 'Reshuffle Order'
-                                    : 'Shuffle Members',
-                                style: GoogleFonts.inter(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                foregroundColor: AppTheme.primaryColor,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 14,
-                                ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                elevation: 0,
-                              ),
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppTheme.primaryColor.withOpacity(0.3),
+                          blurRadius: 15,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            _buildStatColumn(
+                              '${_members.length}',
+                              'Members',
+                              Icons.people_outline,
                             ),
-                          ),
-                          if (_isReordering) ...[
-                            const SizedBox(height: 12),
                             Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 8,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              child: const Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.info_outline,
-                                    size: 16,
-                                    color: Colors.white,
-                                  ),
-                                  SizedBox(width: 8),
-                                  Text(
-                                    'Drag to reorder or tap # to edit',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                              height: 40,
+                              width: 1,
+                              color: Colors.white24,
+                            ),
+                            _buildStatColumn(
+                              '$receivedCount',
+                              'Received',
+                              Icons.check_circle_outline,
+                            ),
+                            Container(
+                              height: 40,
+                              width: 1,
+                              color: Colors.white24,
+                            ),
+                            _buildStatColumn(
+                              '${_members.length - receivedCount}',
+                              'Pending',
+                              Icons.pending_outlined,
                             ),
                           ],
+                        ),
+                        const SizedBox(height: 20),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton.icon(
+                            onPressed: _isShuffling ? null : _shuffleMembers,
+                            icon: _isShuffling
+                                ? const SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: AppTheme.primaryColor,
+                                    ),
+                                  )
+                                : const Icon(
+                                    Icons.shuffle_rounded,
+                                    size: 20,
+                                  ),
+                            label: Text(
+                              _isShuffling
+                                  ? 'Shuffling...'
+                                  : hasShuffle
+                                      ? 'Reshuffle Order'
+                                      : 'Shuffle Members',
+                              style: GoogleFonts.inter(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              foregroundColor: AppTheme.primaryColor,
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 14,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              elevation: 0,
+                            ),
+                          ),
+                        ),
+                        if (_isReordering) ...[
+                          const SizedBox(height: 12),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.2),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.info_outline,
+                                  size: 16,
+                                  color: Colors.white,
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  'Drag to reorder or tap # to edit',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
-                      ),
+                      ],
                     ),
                   ),
-
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    sliver:
-                        _isReordering
-                            ? SliverReorderableList(
-                              itemCount: _members.length,
-                              onReorder: _onReorder,
-                              itemBuilder: (context, index) {
-                                final member = _members[index];
-                                return _buildMemberTile(
-                                  member,
-                                  index,
-                                  key: ValueKey(member.id),
-                                );
-                              },
-                            )
-                            : SliverList(
-                              delegate: SliverChildBuilderDelegate((
-                                context,
-                                index,
-                              ) {
-                                final member = _members[index];
-                                return _buildMemberTile(member, index);
-                              }, childCount: _members.length),
-                            ),
-                  ),
-                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
-                ],
-              ),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  sliver: _isReordering
+                      ? SliverReorderableList(
+                          itemCount: _members.length,
+                          onReorder: _onReorder,
+                          itemBuilder: (context, index) {
+                            final member = _members[index];
+                            return _buildMemberTile(
+                              member,
+                              index,
+                              key: ValueKey(member.id),
+                            );
+                          },
+                        )
+                      : SliverList(
+                          delegate: SliverChildBuilderDelegate((
+                            context,
+                            index,
+                          ) {
+                            final member = _members[index];
+                            return _buildMemberTile(member, index);
+                          }, childCount: _members.length),
+                        ),
+                ),
+                const SliverToBoxAdapter(child: SizedBox(height: 20)),
+              ],
+            ),
     );
   }
 
@@ -459,7 +443,8 @@ class _ShuffleMembersScreenState extends State<ShuffleMembersScreen>
             color: Colors.white,
           ),
         ),
-        Text(label, style: const TextStyle(fontSize: 11, color: Colors.white70)),
+        Text(label,
+            style: const TextStyle(fontSize: 11, color: Colors.white70)),
       ],
     );
   }
@@ -509,16 +494,14 @@ class _ShuffleMembersScreenState extends State<ShuffleMembersScreen>
       key: key,
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
-        color:
-            hasReceived
-                ? AppTheme.secondaryColor.withOpacity(0.05)
-                : Colors.white,
+        color: hasReceived
+            ? AppTheme.secondaryColor.withOpacity(0.05)
+            : Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color:
-              hasReceived
-                  ? AppTheme.secondaryColor.withOpacity(0.2)
-                  : Colors.grey[200]!,
+          color: hasReceived
+              ? AppTheme.secondaryColor.withOpacity(0.2)
+              : Colors.grey[200]!,
           width: 1,
         ),
         boxShadow: [
@@ -539,55 +522,51 @@ class _ShuffleMembersScreenState extends State<ShuffleMembersScreen>
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  gradient:
-                      hasOrder
-                          ? LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors:
-                                hasReceived
-                                    ? [
-                                      AppTheme.secondaryColor,
-                                      AppTheme.secondaryColor.withOpacity(0.8),
-                                    ]
-                                    : [
-                                      AppTheme.primaryColor,
-                                      AppTheme.primaryColor.withOpacity(0.8),
-                                    ],
-                          )
-                          : null,
+                  gradient: hasOrder
+                      ? LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: hasReceived
+                              ? [
+                                  AppTheme.secondaryColor,
+                                  AppTheme.secondaryColor.withOpacity(0.8),
+                                ]
+                              : [
+                                  AppTheme.primaryColor,
+                                  AppTheme.primaryColor.withOpacity(0.8),
+                                ],
+                        )
+                      : null,
                   color: hasOrder ? null : Colors.grey[200],
                   borderRadius: BorderRadius.circular(10),
-                  boxShadow:
-                      hasOrder
-                          ? [
-                            BoxShadow(
-                              color: (hasReceived
-                                      ? AppTheme.secondaryColor
-                                      : AppTheme.primaryColor)
-                                  .withOpacity(0.3),
-                              blurRadius: 8,
-                              offset: const Offset(0, 2),
-                            ),
-                          ]
-                          : null,
+                  boxShadow: hasOrder
+                      ? [
+                          BoxShadow(
+                            color: (hasReceived
+                                    ? AppTheme.secondaryColor
+                                    : AppTheme.primaryColor)
+                                .withOpacity(0.3),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ]
+                      : null,
                 ),
                 child: Center(
-                  child:
-                      hasOrder
-                          ? Text(
-                            '$order',
-                            style: GoogleFonts.inter(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          )
-                          : const Icon(
-                            Icons.help_outline,
-                            color: Colors.grey,
-                            size: 20,
+                  child: hasOrder
+                      ? Text(
+                          '$order',
+                          style: GoogleFonts.inter(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
                           ),
+                        )
+                      : const Icon(
+                          Icons.help_outline,
+                          color: Colors.grey,
+                          size: 20,
+                        ),
                 ),
               ),
             ),
@@ -645,35 +624,36 @@ class _ShuffleMembersScreenState extends State<ShuffleMembersScreen>
             if (hasOrder)
               hasReceived
                   ? IconButton(
-                    icon: Icon(
-                      Icons.undo_rounded,
-                      color: Colors.grey[400],
-                      size: 20,
-                    ),
-                    tooltip: 'Revert Payout',
-                    onPressed: () => _revertPayout(member),
-                  )
+                      icon: Icon(
+                        Icons.undo_rounded,
+                        color: Colors.grey[400],
+                        size: 20,
+                      ),
+                      tooltip: 'Revert Payout',
+                      onPressed: () => _revertPayout(member),
+                    )
                   : TextButton(
-                    onPressed: () => _markPayout(member),
-                    style: TextButton.styleFrom(
-                      backgroundColor: AppTheme.secondaryColor.withOpacity(0.1),
-                      foregroundColor: AppTheme.secondaryColor,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
+                      onPressed: () => _markPayout(member),
+                      style: TextButton.styleFrom(
+                        backgroundColor:
+                            AppTheme.secondaryColor.withOpacity(0.1),
+                        foregroundColor: AppTheme.secondaryColor,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
                       ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                      child: const Text(
+                        'Mark Paid',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                    child: const Text(
-                      'Mark Paid',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
             if (_isReordering) ...[
               const SizedBox(width: 4),
               ReorderableDragStartListener(

@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:committee_app/l10n/app_localizations.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:committee_app/core/providers/service_providers.dart';
+import 'package:committee_app/core/theme/app_theme.dart';
+import 'package:committee_app/l10n/app_localizations.dart';
+import 'package:committee_app/screens/host/host_dashboard_screen.dart';
 import 'package:committee_app/services/analytics_service.dart';
 import 'package:committee_app/services/toast_service.dart';
-import 'package:committee_app/core/theme/app_theme.dart';
-import 'package:committee_app/screens/host/host_dashboard_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   final bool startInSignupMode;
@@ -57,6 +57,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               password: _passwordController.text,
             );
         AnalyticsService.logLogin();
+
+        // Sync data from Firebase immediately after login
+        final userId = ref.read(authServiceProvider).currentUser?.uid;
+        if (userId != null) {
+          await ref.read(syncServiceProvider).syncCommittees(userId);
+        }
       } else {
         await ref.read(authServiceProvider).signUp(
               email: _emailController.text.trim(),
@@ -105,6 +111,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
       if (credential != null && mounted) {
         AnalyticsService.logLogin();
+
+        // Sync data from Firebase immediately after Google sign-in
+        final userId = ref.read(authServiceProvider).currentUser?.uid;
+        if (userId != null) {
+          await ref.read(syncServiceProvider).syncCommittees(userId);
+        }
+
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => const HostDashboardScreen()),
@@ -135,14 +148,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: AppTheme.darkCard,
+        backgroundColor: Theme.of(context).dialogBackgroundColor,
         title: Text(AppLocalizations.of(context)!.resetPassword),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               AppLocalizations.of(context)!.resetPasswordDesc,
-              style: TextStyle(color: Colors.grey[400]),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 16),
             TextFormField(
@@ -153,7 +167,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 prefixIcon: const Icon(Icons.email_outlined),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: BorderSide(color: Colors.grey[600]!),
+                  borderSide: BorderSide(color: Theme.of(context).dividerColor),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -163,7 +177,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                 ),
                 filled: true,
-                fillColor: AppTheme.darkSurface,
+                fillColor: Theme.of(context).inputDecorationTheme.fillColor,
               ),
             ),
           ],
@@ -212,12 +226,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         backgroundColor: Colors.transparent,
       ),
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppTheme.darkBg, AppTheme.darkSurface],
-          ),
+        decoration: BoxDecoration(
+          color: Theme.of(context).scaffoldBackgroundColor,
         ),
         child: SafeArea(
           child: SingleChildScrollView(
@@ -250,7 +260,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     style: GoogleFonts.inter(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
-                      color: AppTheme.textDark,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -260,7 +270,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         : AppLocalizations.of(context)!.startHosting,
                     style: GoogleFonts.inter(
                       fontSize: 14,
-                      color: AppTheme.textMedium,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 32),
@@ -396,9 +406,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     const SizedBox(height: 16),
                     TextButton(
                       onPressed: () => _showForgotPasswordDialog(),
-                      child: const Text(
+                      child: Text(
                         'Forgot Password?',
-                        style: TextStyle(color: AppTheme.textMedium),
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                     ),
                   ],
@@ -412,7 +424,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         _isLogin
                             ? AppLocalizations.of(context)!.dontHaveAccount
                             : AppLocalizations.of(context)!.alreadyHaveAccount,
-                        style: const TextStyle(color: AppTheme.textMedium),
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                       GestureDetector(
                         onTap: () {
@@ -438,15 +452,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const SizedBox(height: 24),
                   Row(
                     children: [
-                      Expanded(child: Divider(color: Colors.grey[400])),
+                      Expanded(
+                          child:
+                              Divider(color: Theme.of(context).dividerColor)),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
                           AppLocalizations.of(context)!.or,
-                          style: TextStyle(color: Colors.grey[600]),
+                          style: TextStyle(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant),
                         ),
                       ),
-                      Expanded(child: Divider(color: Colors.grey[400])),
+                      Expanded(
+                          child:
+                              Divider(color: Theme.of(context).dividerColor)),
                     ],
                   ),
                   const SizedBox(height: 24),
@@ -458,16 +479,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         : _signInWithGoogle, // Empty function instead of null
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      side: BorderSide(color: Colors.grey[400]!, width: 1.5),
+                      side: BorderSide(
+                          color: Theme.of(context).dividerColor, width: 1.5),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                       backgroundColor: _isLoading
-                          ? Colors.grey[50]
+                          ? Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest
                           : null, // Light background when loading
                     ),
                     child: _isLoading
-                        ? const Row(
+                        ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               SizedBox(
@@ -475,14 +499,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 width: 16,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
-                                  color: AppTheme.textDark,
+                                  color:
+                                      Theme.of(context).colorScheme.onSurface,
                                 ),
                               ),
-                              SizedBox(width: 8),
+                              const SizedBox(width: 8),
                               Text(
                                 'Signing in...',
                                 style: TextStyle(
-                                  color: AppTheme.textDark,
+                                  color:
+                                      Theme.of(context).colorScheme.onSurface,
                                   fontSize: 16,
                                 ),
                               ),
@@ -490,8 +516,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           )
                         : Text(
                             AppLocalizations.of(context)!.continueWithGoogle,
-                            style: const TextStyle(
-                              color: AppTheme.textDark,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.onSurface,
                               fontSize: 16,
                             ),
                           ),

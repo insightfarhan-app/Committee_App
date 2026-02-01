@@ -1,6 +1,7 @@
 import 'package:committee_app/core/models/committee.dart';
 import 'package:committee_app/core/providers/service_providers.dart';
 import 'package:committee_app/features/auth/data/auth_service.dart';
+import 'package:committee_app/l10n/app_localizations.dart';
 import 'package:committee_app/screens/host/host_dashboard_screen.dart';
 import 'package:committee_app/services/auto_sync_service.dart';
 import 'package:committee_app/services/database_service.dart';
@@ -8,7 +9,6 @@ import 'package:committee_app/services/realtime_sync_service.dart';
 import 'package:committee_app/services/sync_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:committee_app/l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
